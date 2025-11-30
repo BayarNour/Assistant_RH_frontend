@@ -1,0 +1,30 @@
+<mat-toolbar color="primary" class="navbar">
+  <span class="logo">
+    <mat-icon>psychology</mat-icon>
+    <span class="title">Assistant RH</span>
+  </span>
+
+  <span class="spacer"></span>
+
+  <nav class="nav-links">
+    <a
+      mat-button
+      *ngFor="let item of menuItems"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+    >
+      <mat-icon>{{ item.icon }}</mat-icon>
+      {{ item.label }}
+    </a>
+  </nav>
+
+<button mat-icon-button [matMenuTriggerFor]="userMenu" class="menu-button">
+  <mat-icon>more_vert</mat-icon>
+</button>
+
+<mat-menu #userMenu="matMenu">
+  <!-- contenu du menu -->
+</mat-menu>
+
+ 
+</mat-toolbar>

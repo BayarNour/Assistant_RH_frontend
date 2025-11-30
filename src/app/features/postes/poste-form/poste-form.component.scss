@@ -1,0 +1,114 @@
+.poste-form-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+}
+
+.form-card {
+  mat-card-header {
+    margin-bottom: 24px;
+
+    mat-icon {
+      background-color: #f44336;
+      color: white;
+    }
+  }
+
+  mat-card-content {
+    padding: 24px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+  }
+
+  mat-card-actions {
+    padding: 16px 24px;
+    display: flex;
+    gap: 12px;
+    border-top: 1px solid #e0e0e0;
+  }
+}
+
+.preview-card {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+
+  mat-card-header {
+    mat-icon {
+      background-color: #3f51b5;
+      color: white;
+    }
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    margin: 0 0 8px;
+    color: #333;
+  }
+
+  .meta {
+    color: #666;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+
+  .description {
+    color: #666;
+    line-height: 1.6;
+    margin: 16px 0;
+    white-space: pre-wrap;
+  }
+
+  .competences-preview {
+    margin-top: 16px;
+
+    strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      .chip {
+        padding: 6px 12px;
+        background-color: #e3f2fd;
+        color: #1976d2;
+        border-radius: 16px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .poste-form-container {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-card {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

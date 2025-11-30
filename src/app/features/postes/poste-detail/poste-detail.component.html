@@ -1,0 +1,143 @@
+<div class="poste-detail-container">
+  <app-loader [isLoading]="isLoading" message="Chargement du poste..."></app-loader>
+
+  <div *ngIf="!isLoading && poste">
+    <!-- Header Card -->
+    <mat-card class="header-card">
+      <mat-card-content>
+        <div class="poste-header">
+          <div class="icon-large">
+            <mat-icon>work</mat-icon>
+          </div>
+          <div class="poste-info">
+            <h1>{{ poste.titre }}</h1>
+            <div class="meta-info">
+              <span class="badge badge-contrat">{{ poste.typeContrat }}</span>
+              <span class="meta-item">
+                <mat-icon>location_on</mat-icon>
+                {{ poste.localisation }}
+              </span>
+              <span class="meta-item">
+                <mat-icon>timeline</mat-icon>
+                {{ poste.experienceRequise }}
+              </span>
+            </div>
+          </div>
+          <div class="actions">
+            
+            <button mat-raised-button color="warn" (click)="deletePoste()">
+              <mat-icon>delete</mat-icon>
+              Supprimer
+            </button>
+            <button mat-button routerLink="/postes">
+              <mat-icon>arrow_back</mat-icon>
+              Retour
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="content-grid">
+      <!-- Description -->
+      <mat-card class="description-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>description</mat-icon>
+          <mat-card-title>Description du Poste</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="description-text">{{ poste.description }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Compétences Requises -->
+      <mat-card class="competences-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>emoji_objects</mat-icon>
+          <mat-card-title>Compétences Requises</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-chip-set>
+            <mat-chip *ngFor="let comp of getCompetencesArray()">
+              {{ comp }}
+            </mat-chip>
+          </mat-chip-set>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Expérience -->
+      <mat-card class="experience-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>business_center</mat-icon>
+          <mat-card-title>Expérience Requise</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="experience-text">{{ poste.experienceRequise }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Actions Rapides -->
+      <mat-card class="quick-actions-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>flash_on</mat-icon>
+          <mat-card-title>Actions Rapides</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <button mat-stroked-button class="action-button" routerLink="/evaluations/new" [queryParams]="{posteId: poste.id}">
+            <mat-icon>assessment</mat-icon>
+            Évaluer des candidats
+          </button>
+          <button mat-stroked-button class="action-button" routerLink="/candidats">
+            <mat-icon>people</mat-icon>
+            Voir les candidats
+          </button>
+          <button mat-stroked-button class="action-button" routerLink="/agent">
+            <mat-icon>smart_toy</mat-icon>
+            Analyser avec l'IA
+          </button>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Informations Supplémentaires -->
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>info</mat-icon>
+          <mat-card-title>Informations</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="info-item">
+            <mat-icon>calendar_today</mat-icon>
+            <div>
+              <strong>Date de création</strong>
+              <p>{{ poste.dateCreation | date: 'dd MMMM yyyy à HH:mm' }}</p>
+            </div>
+          </div>
+          <mat-divider></mat-divider>
+          <div class="info-item">
+            <mat-icon>work</mat-icon>
+            <div>
+              <strong>Type de contrat</strong>
+              <p>{{ poste.typeContrat }}</p>
+            </div>
+          </div>
+          <mat-divider></mat-divider>
+          <div class="info-item">
+            <mat-icon>location_on</mat-icon>
+            <div>
+              <strong>Localisation</strong>
+              <p>{{ poste.localisation }}</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && !poste" class="error-state">
+    <mat-icon>error</mat-icon>
+    <h2>Poste non trouvé</h2>
+    <button mat-raised-button color="primary" routerLink="/postes">
+      Retour à la liste
+    </button>
+  </div>
+</div>

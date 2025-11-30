@@ -1,0 +1,168 @@
+<div class="evaluation-create-container">
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>assessment</mat-icon>
+      <mat-card-title>Nouvelle Évaluation</mat-card-title>
+      <mat-card-subtitle>Évaluez la correspondance entre un candidat et un poste</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="evaluationForm" (ngSubmit)="onSubmit()">
+        <!-- Sélection Candidat -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Sélectionner un Candidat</mat-label>
+          <mat-select formControlName="candidatId" [disabled]="isLoadingData">
+            <mat-option *ngFor="let candidat of candidats" [value]="candidat.id">
+              {{ candidat.nom }} {{ candidat.prenom }} - {{ candidat.posteRecherche }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-hint *ngIf="candidats.length === 0">Aucun candidat disponible</mat-hint>
+        </mat-form-field>
+
+        <!-- Sélection Poste -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Sélectionner un Poste</mat-label>
+          <mat-select formControlName="posteId" [disabled]="isLoadingData">
+            <mat-option *ngFor="let poste of postes" [value]="poste.id">
+              {{ poste.titre }} - {{ poste.typeContrat }} ({{ poste.localisation }})
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>work</mat-icon>
+          <mat-hint *ngIf="postes.length === 0">Aucun poste disponible</mat-hint>
+        </mat-form-field>
+
+        <!-- Info Message -->
+        <div class="info-box">
+          <mat-icon>info</mat-icon>
+          <div>
+            <h4>Comment fonctionne l'évaluation ?</h4>
+            <p>
+              L'IA va analyser le profil du candidat et les exigences du poste pour générer :
+            </p>
+            <ul>
+              <li>Un score de correspondance (0-100%)</li>
+              <li>Une analyse détaillée</li>
+              <li>Les points forts du candidat</li>
+              <li>Les points faibles ou lacunes</li>
+            </ul>
+            <p><strong>⏱️ Temps estimé : 5-15 secondes</strong></p>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="onSubmit()"
+        [disabled]="evaluationForm.invalid || isEvaluating || isLoadingData"
+      >
+        <mat-icon>smart_toy</mat-icon>
+        {{ isEvaluating ? 'Évaluation en cours...' : 'Lancer l\'Évaluation IA' }}
+      </button>
+      <button
+        mat-button
+        (click)="onCancel()"
+        [disabled]="isEvaluating"
+      >
+        <mat-icon>cancel</mat-icon>
+        Annuler
+      </button>
+    </mat-card-actions>
+
+    <mat-progress-bar
+      *ngIf="isEvaluating"
+      mode="indeterminate"
+      color="primary"
+    ></mat-progress-bar>
+  </mat-card>
+
+  <!-- Preview Cards -->
+  <div class="preview-section" *ngIf="evaluationForm.valid && !isEvaluating">
+    <!-- Candidat Preview -->
+    <mat-card class="preview-card" *ngIf="getSelectedCandidat() as candidat">
+      <mat-card-header>
+        <div mat-card-avatar class="avatar-candidat">
+          <mat-icon>person</mat-icon>
+        </div>
+        <mat-card-title>Candidat Sélectionné</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h3>{{ candidat.nom }} {{ candidat.prenom }}</h3>
+        <p class="email">
+          <mat-icon>email</mat-icon>
+          {{ candidat.email }}
+        </p>
+        <div class="detail-item">
+          <strong>Poste recherché :</strong>
+          <p>{{ candidat.posteRecherche }}</p>
+        </div>
+        <div class="detail-item">
+          <strong>Compétences :</strong>
+          <p class="text-preview">{{ candidat.competences }}</p>
+        </div>
+        <div class="detail-item">
+          <strong>Expérience :</strong>
+          <p class="text-preview">{{ candidat.experience }}</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Poste Preview -->
+    <mat-card class="preview-card" *ngIf="getSelectedPoste() as poste">
+      <mat-card-header>
+        <div mat-card-avatar class="avatar-poste">
+          <mat-icon>work</mat-icon>
+        </div>
+        <mat-card-title>Poste Sélectionné</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h3>{{ poste.titre }}</h3>
+        <p class="meta">
+          <span class="badge">{{ poste.typeContrat }}</span>
+          <mat-icon>location_on</mat-icon>
+          {{ poste.localisation }}
+        </p>
+        <div class="detail-item">
+          <strong>Expérience requise :</strong>
+          <p>{{ poste.experienceRequise }}</p>
+        </div>
+        <div class="detail-item">
+          <strong>Compétences requises :</strong>
+          <p class="text-preview">{{ poste.competencesRequises }}</p>
+        </div>
+        <div class="detail-item">
+          <strong>Description :</strong>
+          <p class="text-preview">{{ poste.description }}</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Loading State -->
+  <mat-card class="loading-card" *ngIf="isEvaluating">
+    <mat-card-content>
+      <div class="loading-content">
+        <mat-icon class="loading-icon">smart_toy</mat-icon>
+        <h3>L'IA analyse la correspondance...</h3>
+        <p>Veuillez patienter quelques instants</p>
+        <div class="loading-steps">
+          <div class="step">
+            <mat-icon>check_circle</mat-icon>
+            <span>Analyse du profil candidat</span>
+          </div>
+          <div class="step">
+            <mat-icon>check_circle</mat-icon>
+            <span>Analyse des exigences du poste</span>
+          </div>
+          <div class="step active">
+            <mat-icon>hourglass_empty</mat-icon>
+            <span>Génération du rapport d'évaluation</span>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

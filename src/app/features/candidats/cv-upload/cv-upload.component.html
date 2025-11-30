@@ -1,0 +1,82 @@
+<div class="cv-upload-container">
+  <mat-card class="upload-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>upload_file</mat-icon>
+      <mat-card-title>Upload et Analyse de CV</mat-card-title>
+      <mat-card-subtitle>L'IA va automatiquement extraire les informations du CV</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div
+        class="dropzone"
+        [class.drag-over]="isDragOver"
+        [class.has-file]="selectedFile"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+      >
+        <div *ngIf="!selectedFile" class="dropzone-content">
+          <mat-icon>cloud_upload</mat-icon>
+          <h3>Glissez-déposez votre CV ici</h3>
+          <p>ou</p>
+          <button mat-raised-button color="primary">
+            <label for="file-input" style="cursor: pointer;">
+              Parcourir les fichiers
+            </label>
+          </button>
+          <input
+            id="file-input"
+            type="file"
+            accept=".pdf"
+            (change)="onFileSelected($event)"
+            style="display: none;"
+          >
+          <p class="hint">Format accepté : PDF (max 10MB)</p>
+        </div>
+
+        <div *ngIf="selectedFile" class="file-info">
+          <mat-icon>description</mat-icon>
+          <div class="file-details">
+            <h4>{{ selectedFile.name }}</h4>
+            <p>{{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB</p>
+          </div>
+          <button mat-icon-button (click)="removeFile()" [disabled]="isUploading">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <mat-progress-bar
+        *ngIf="isUploading"
+        mode="indeterminate"
+        color="primary"
+      ></mat-progress-bar>
+
+      <div class="info-section">
+        <h4><mat-icon>info</mat-icon> Ce qui sera extrait :</h4>
+        <ul>
+          <li>Nom et coordonnées</li>
+          <li>Compétences techniques et comportementales</li>
+          <li>Expérience professionnelle</li>
+          <li>Formation académique</li>
+          <li>Résumé du profil</li>
+        </ul>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="!selectedFile || isUploading"
+        (click)="uploadCV()"
+      >
+        <mat-icon>smart_toy</mat-icon>
+        {{ isUploading ? 'Analyse en cours...' : 'Analyser avec l\'IA' }}
+      </button>
+      <button mat-button routerLink="/candidats">
+        Annuler
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

@@ -1,0 +1,134 @@
+<div class="candidat-detail-container">
+  <app-loader [isLoading]="isLoading" message="Chargement du candidat..."></app-loader>
+
+  <div *ngIf="!isLoading && candidat">
+    <!-- Header Card -->
+    <mat-card class="header-card">
+      <mat-card-content>
+        <div class="profile-header">
+          <div class="avatar-large">
+            <mat-icon>person</mat-icon>
+          </div>
+          <div class="profile-info">
+            <h1>{{ candidat.nom }} {{ candidat.prenom }}</h1>
+            <p class="poste-recherche">{{ candidat.posteRecherche }}</p>
+            <div class="contact-info">
+              <div class="contact-item">
+                <mat-icon>email</mat-icon>
+                <a [href]="'mailto:' + candidat.email">{{ candidat.email }}</a>
+              </div>
+              <div class="contact-item">
+                <mat-icon>phone</mat-icon>
+                <a [href]="'tel:' + candidat.telephone">{{ candidat.telephone }}</a>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            
+            <button mat-raised-button color="warn" (click)="deleteCandidat()">
+              <mat-icon>delete</mat-icon>
+              Supprimer
+            </button>
+            <button mat-button routerLink="/candidats">
+              <mat-icon>arrow_back</mat-icon>
+              Retour
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="content-grid">
+      <!-- Résumé -->
+      <mat-card class="resume-card" *ngIf="candidat.resume">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>description</mat-icon>
+          <mat-card-title>Résumé du Profil</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ candidat.resume }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Compétences -->
+      <mat-card class="competences-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>emoji_objects</mat-icon>
+          <mat-card-title>Compétences</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-chip-set>
+            <mat-chip *ngFor="let comp of getCompetencesArray()">
+              {{ comp }}
+            </mat-chip>
+          </mat-chip-set>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Expérience -->
+      <mat-card class="experience-card" *ngIf="candidat.experience">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>work</mat-icon>
+          <mat-card-title>Expérience Professionnelle</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ candidat.experience }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Formation -->
+      <mat-card class="formation-card" *ngIf="candidat.formation">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>school</mat-icon>
+          <mat-card-title>Formation</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ candidat.formation }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Actions Rapides -->
+      <mat-card class="quick-actions-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>flash_on</mat-icon>
+          <mat-card-title>Actions Rapides</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <button mat-stroked-button class="action-button" routerLink="/evaluations/new" [queryParams]="{candidatId: candidat.id}">
+            <mat-icon>assessment</mat-icon>
+            Évaluer pour un poste
+          </button>
+          <button mat-stroked-button class="action-button" routerLink="/agent">
+            <mat-icon>smart_toy</mat-icon>
+            Analyser avec l'IA
+          </button>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Informations CV -->
+      <mat-card class="cv-info-card" *ngIf="candidat.cheminFichierCV">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>picture_as_pdf</mat-icon>
+          <mat-card-title>CV Original</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="cv-info">
+            <mat-icon>check_circle</mat-icon>
+            <span>CV PDF disponible</span>
+          </div>
+          <p class="cv-path">{{ candidat.cheminFichierCV }}</p>
+          <p class="date-ajout">
+            <strong>Ajouté le :</strong> {{ candidat.dateAjout | date: 'dd/MM/yyyy à HH:mm' }}
+          </p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && !candidat" class="error-state">
+    <mat-icon>error</mat-icon>
+    <h2>Candidat non trouvé</h2>
+    <button mat-raised-button color="primary" routerLink="/candidats">
+      Retour à la liste
+    </button>
+  </div>

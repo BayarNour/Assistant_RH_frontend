@@ -1,0 +1,162 @@
+<div class="evaluation-detail-container">
+  <app-loader [isLoading]="isLoading" message="Chargement de l'évaluation..."></app-loader>
+
+  <div *ngIf="!isLoading && evaluation">
+    <!-- Header with Score -->
+    <mat-card class="header-card">
+      <mat-card-content>
+        <div class="evaluation-header">
+          <div class="score-circle-large" [ngClass]="getScoreClass()">
+            <span class="score-value">{{ evaluation.scoreCorrespondance }}%</span>
+            <span class="score-label">Correspondance</span>
+          </div>
+          <div class="evaluation-info">
+            <h1>Évaluation de Correspondance</h1>
+            <div class="meta-info">
+              <div class="meta-item">
+                <mat-icon>person</mat-icon>
+                <div>
+                  <strong>Candidat</strong>
+                  <p>{{ evaluation.candidat?.nom }} {{ evaluation.candidat?.prenom }}</p>
+                </div>
+              </div>
+              <div class="meta-item">
+                <mat-icon>work</mat-icon>
+                <div>
+                  <strong>Poste</strong>
+                  <p>{{ evaluation.poste?.titre }}</p>
+                </div>
+              </div>
+              <div class="meta-item">
+                <mat-icon>calendar_today</mat-icon>
+                <div>
+                  <strong>Date</strong>
+                  <p>{{ evaluation.dateEvaluation | date: 'dd/MM/yyyy à HH:mm' }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button mat-raised-button color="primary" [routerLink]="['/candidats', evaluation.candidat?.id]">
+              <mat-icon>person</mat-icon>
+              Voir Candidat
+            </button>
+            <button mat-raised-button color="accent" [routerLink]="['/postes', evaluation.poste?.id]">
+              <mat-icon>work</mat-icon>
+              Voir Poste
+            </button>
+            <button mat-button routerLink="/evaluations">
+              <mat-icon>arrow_back</mat-icon>
+              Retour
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Progress Bar -->
+    <mat-card class="progress-card">
+      <mat-card-content>
+        <div class="progress-section">
+          <span class="progress-label">Score de Correspondance</span>
+          <mat-progress-bar
+            mode="determinate"
+            [value]="evaluation.scoreCorrespondance"
+            [color]="getScoreColor()"
+          ></mat-progress-bar>
+          <span class="progress-value">{{ evaluation.scoreCorrespondance }}%</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="content-grid">
+      <!-- Analyse Détaillée -->
+      <mat-card class="analysis-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>analytics</mat-icon>
+          <mat-card-title>Analyse Détaillée</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="analysis-text">{{ evaluation.analyse }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Points Forts -->
+      <mat-card class="points-forts-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar class="icon-success">check_circle</mat-icon>
+          <mat-card-title>Points Forts</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="points-list success">
+            <p>{{ evaluation.pointsForts }}</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Points Faibles -->
+      <mat-card class="points-faibles-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar class="icon-warning">warning</mat-icon>
+          <mat-card-title>Points à Améliorer</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="points-list warning">
+            <p>{{ evaluation.pointsFaibles }}</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Recommandations -->
+      <mat-card class="recommendations-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>lightbulb</mat-icon>
+          <mat-card-title>Recommandations</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="recommendation" *ngIf="evaluation.scoreCorrespondance >= 80">
+            <mat-icon>thumb_up</mat-icon>
+            <div>
+              <strong>Excellent candidat !</strong>
+              <p>Ce candidat présente un profil très adapté au poste. Nous recommandons de le convier à un entretien.</p>
+            </div>
+          </div>
+          <div class="recommendation" *ngIf="evaluation.scoreCorrespondance >= 60 && evaluation.scoreCorrespondance < 80">
+            <mat-icon>thumbs_up_down</mat-icon>
+            <div>
+              <strong>Candidat prometteur</strong>
+              <p>Le candidat possède de bonnes bases. Un entretien permettrait d'évaluer son potentiel d'adaptation.</p>
+            </div>
+          </div>
+          <div class="recommendation" *ngIf="evaluation.scoreCorrespondance < 60">
+            <mat-icon>thumb_down</mat-icon>
+            <div>
+              <strong>Correspondance limitée</strong>
+              <p>Le profil du candidat ne correspond pas suffisamment aux exigences du poste.</p>
+            </div>
+          </div>
+          <mat-divider></mat-divider>
+          <div class="actions-recommandees">
+            <h4>Actions Suggérées :</h4>
+            <button mat-stroked-button routerLink="/agent">
+              <mat-icon>smart_toy</mat-icon>
+              Analyser plus en détail avec l'IA
+            </button>
+            <button mat-stroked-button>
+              <mat-icon>email</mat-icon>
+              Envoyer un email au candidat
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && !evaluation" class="error-state">
+    <mat-icon>error</mat-icon>
+    <h2>Évaluation non trouvée</h2>
+    <button mat-raised-button color="primary" routerLink="/evaluations">
+      Retour à la liste
+    </button>
+  </div>
+</div>

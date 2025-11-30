@@ -1,0 +1,84 @@
+<div class="evaluation-list-container">
+  <div class="header">
+    <h1>
+      <mat-icon>assessment</mat-icon>
+      Évaluations
+    </h1>
+    <button mat-raised-button color="primary" routerLink="/evaluations/new">
+      <mat-icon>add</mat-icon>
+      Nouvelle Évaluation
+    </button>
+  </div>
+
+  <app-loader [isLoading]="isLoading" message="Chargement des évaluations..."></app-loader>
+
+  <div class="evaluations-grid" *ngIf="!isLoading && evaluations.length > 0">
+    <mat-card *ngFor="let evaluation of evaluations" class="evaluation-card">
+      <mat-card-header>
+        <div mat-card-avatar class="avatar">
+          <mat-icon>assessment</mat-icon>
+        </div>
+        <mat-card-title>
+          {{ evaluation.candidat?.nom }} {{ evaluation.candidat?.prenom }}
+        </mat-card-title>
+        <mat-card-subtitle>
+          {{ evaluation.poste?.titre }}
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="score-section">
+          <div class="score-circle" [ngClass]="getScoreClass(evaluation.scoreCorrespondance)">
+            <span class="score-value">{{ evaluation.scoreCorrespondance }}%</span>
+            <span class="score-label">Correspondance</span>
+          </div>
+        </div>
+
+        <div class="progress-bar">
+          <mat-progress-bar
+            mode="determinate"
+            [value]="evaluation.scoreCorrespondance"
+            [color]="getScoreColor(evaluation.scoreCorrespondance)"
+          ></mat-progress-bar>
+        </div>
+
+        <div class="analysis-preview">
+          <p><strong>Analyse :</strong></p>
+          <p class="text-preview">{{ evaluation.analyse }}</p>
+        </div>
+
+        <div class="points-section">
+          <div class="points-forts">
+            <mat-icon>check_circle</mat-icon>
+            <span>Points forts identifiés</span>
+          </div>
+          <div class="points-faibles">
+            <mat-icon>warning</mat-icon>
+            <span>Points à améliorer</span>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-button [routerLink]="['/evaluations', evaluation.id]">
+          <mat-icon>visibility</mat-icon>
+          Voir Détails
+        </button>
+        <button mat-button [routerLink]="['/candidats', evaluation.candidat?.id]">
+          <mat-icon>person</mat-icon>
+          Voir Candidat
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && evaluations.length === 0">
+    <mat-icon>assessment</mat-icon>
+    <h2>Aucune évaluation</h2>
+    <p>Commencez par évaluer un candidat pour un poste</p>
+    <button mat-raised-button color="primary" routerLink="/evaluations/new">
+      <mat-icon>add</mat-icon>
+      Créer une Évaluation
+    </button>
+  </div>
+</div>

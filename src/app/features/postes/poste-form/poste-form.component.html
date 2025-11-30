@@ -1,0 +1,133 @@
+<div class="poste-form-container">
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>{{ isEditMode ? 'edit' : 'add_business' }}</mat-icon>
+      <mat-card-title>
+        {{ isEditMode ? 'Modifier le Poste' : 'Créer un Nouveau Poste' }}
+      </mat-card-title>
+      <mat-card-subtitle>
+        {{ isEditMode ? 'Mettez à jour les informations du poste' : 'Remplissez les informations du poste' }}
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="posteForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <!-- Titre -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Titre du Poste</mat-label>
+            <input matInput formControlName="titre" placeholder="Ex: Développeur Backend Senior">
+            <mat-icon matPrefix>work</mat-icon>
+            <mat-error *ngIf="posteForm.get('titre')?.invalid">
+              {{ getErrorMessage('titre') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Type de Contrat -->
+          <mat-form-field appearance="outline">
+            <mat-label>Type de Contrat</mat-label>
+            <mat-select formControlName="typeContrat">
+              <mat-option *ngFor="let type of typesContrat" [value]="type">
+                {{ type }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>description</mat-icon>
+          </mat-form-field>
+
+          <!-- Localisation -->
+          <mat-form-field appearance="outline">
+            <mat-label>Localisation</mat-label>
+            <input matInput formControlName="localisation" placeholder="Ex: Paris, Remote">
+            <mat-icon matPrefix>location_on</mat-icon>
+            <mat-error *ngIf="posteForm.get('localisation')?.invalid">
+              {{ getErrorMessage('localisation') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Expérience Requise -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Expérience Requise</mat-label>
+            <input matInput formControlName="experienceRequise" placeholder="Ex: 5+ ans en développement">
+            <mat-icon matPrefix>timeline</mat-icon>
+            <mat-error *ngIf="posteForm.get('experienceRequise')?.invalid">
+              {{ getErrorMessage('experienceRequise') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Description -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description du Poste</mat-label>
+            <textarea
+              matInput
+              formControlName="description"
+              rows="6"
+              placeholder="Décrivez le poste, les responsabilités, l'environnement de travail..."
+            ></textarea>
+            <mat-icon matPrefix>description</mat-icon>
+            <mat-error *ngIf="posteForm.get('description')?.invalid">
+              {{ getErrorMessage('description') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Compétences Requises -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Compétences Requises</mat-label>
+            <textarea
+              matInput
+              formControlName="competencesRequises"
+              rows="4"
+              placeholder="Java, Spring Boot, Microservices, Docker, Kubernetes (séparées par des virgules)"
+            ></textarea>
+            <mat-icon matPrefix>emoji_objects</mat-icon>
+            <mat-hint>Séparez les compétences par des virgules</mat-hint>
+            <mat-error *ngIf="posteForm.get('competencesRequises')?.invalid">
+              {{ getErrorMessage('competencesRequises') }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="onSubmit()"
+        [disabled]="isSubmitting"
+      >
+        <mat-icon>{{ isEditMode ? 'save' : 'add' }}</mat-icon>
+        {{ isSubmitting ? 'Enregistrement...' : (isEditMode ? 'Mettre à jour' : 'Créer le Poste') }}
+      </button>
+      <button
+        mat-button
+        (click)="onCancel()"
+        [disabled]="isSubmitting"
+      >
+        <mat-icon>cancel</mat-icon>
+        Annuler
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <!-- Preview Card -->
+  <mat-card class="preview-card" *ngIf="posteForm.valid">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>visibility</mat-icon>
+      <mat-card-title>Aperçu</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <h3>{{ posteForm.get('titre')?.value }}</h3>
+      <p class="meta">{{ posteForm.get('typeContrat')?.value }} • {{ posteForm.get('localisation')?.value }}</p>
+      <p><strong>Expérience :</strong> {{ posteForm.get('experienceRequise')?.value }}</p>
+      <p class="description">{{ posteForm.get('description')?.value }}</p>
+      <div class="competences-preview">
+        <strong>Compétences :</strong>
+        <div class="chips">
+          <span class="chip" *ngFor="let comp of posteForm.get('competencesRequises')?.value.split(',').slice(0, 5)">
+            {{ comp.trim() }}
+          </span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

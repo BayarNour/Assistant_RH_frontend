@@ -1,0 +1,86 @@
+<div class="candidat-list-container">
+  <div class="header">
+    <h1>
+      <mat-icon>people</mat-icon>
+      Liste des Candidats
+    </h1>
+   
+  </div>
+
+  <mat-card class="search-card">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Rechercher un candidat</mat-label>
+      <input
+        matInput
+        [(ngModel)]="searchTerm"
+        (input)="searchCandidats()"
+        placeholder="Nom, email, compétences..."
+      >
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+  </mat-card>
+
+  <app-loader [isLoading]="isLoading" message="Chargement des candidats..."></app-loader>
+
+  <div class="candidats-grid" *ngIf="!isLoading">
+    <mat-card *ngFor="let candidat of filteredCandidats" class="candidat-card">
+      <mat-card-header>
+        <div mat-card-avatar class="avatar">
+          <mat-icon>person</mat-icon>
+        </div>
+        <mat-card-title>{{ candidat.nom }} {{ candidat.prenom }}</mat-card-title>
+        <mat-card-subtitle>{{ candidat.posteRecherche }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="info-row">
+          <mat-icon>email</mat-icon>
+          <span>{{ candidat.email }}</span>
+        </div>
+        <div class="info-row">
+          <mat-icon>phone</mat-icon>
+          <span>{{ candidat.telephone }}</span>
+        </div>
+        <div class="info-row">
+          <mat-icon>school</mat-icon>
+          <span>{{ candidat.formation }}</span>
+        </div>
+
+        <div class="competences">
+          <strong>Compétences :</strong>
+          <mat-chip-set>
+            <mat-chip *ngFor="let comp of getCompetencesArray(candidat.competences)">
+              {{ comp }}
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+
+        <div class="experience" *ngIf="candidat.experience">
+          <strong>Expérience :</strong>
+          <p>{{ candidat.experience }}</p>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-button [routerLink]="['/candidats', candidat.id]">
+          <mat-icon>visibility</mat-icon>
+          Détails
+        </button>
+        
+        <button mat-button color="warn" (click)="deleteCandidat(candidat.id!)">
+          <mat-icon>delete</mat-icon>
+          Supprimer
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && filteredCandidats.length === 0">
+    <mat-icon>person_search</mat-icon>
+    <h2>Aucun candidat trouvé</h2>
+    <p>Commencez par ajouter un candidat ou importer un CV</p>
+    <button mat-raised-button color="primary" routerLink="/candidats/upload-cv">
+      Upload CV
+    </button>
+  </div>
+</div>
